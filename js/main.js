@@ -74,6 +74,66 @@
     return digits.length >= 7 && digits.length <= 16;
   }
 
+  async function submitToBackend(payload) {
+    const endpoint = sanitizeExternalUrl(TIA_CONFIG.formEndpoint);
+    if (!endpoint) {
+      return { saved: false, reason: 'unconfigured' };
+    }
+
+    const timeoutMs = Number(TIA_CONFIG.formTimeoutMs) || 9000;
+    const controller = typeof AbortController === 'function' ? new AbortController() : null;
+    const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+
+    try {
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload),
+        signal: controller ? controller.signal : undefined
+      });
+      if (!response.ok) {
+        return { saved: false, reason: 'http', status: response.status };
+      }
+      const data = await response.json().catch(() => ({}));
+      if (data && data.ok) {
+        return {
+          saved: true,
+          submissionId: String(data.submissionId || ''),
+          sheet: String(data.sheet || '')
+        };
+      }
+      return { saved: false, reason: 'server', error: data && data.error ? String(data.error) : '' };
+    } catch (_err) {
+      return { saved: false, reason: 'network' };
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+  }
+
+  function applySubmissionStatus(pillEl, leadEl, result, itemLabel) {
+    if (!pillEl) return;
+    if (result.saved) {
+      const refText = result.submissionId ? ` (Ref: ${result.submissionId})` : '';
+      pillEl.className = 'submit-status-pill saved';
+      pillEl.innerHTML = `<i class="bi bi-cloud-check-fill" aria-hidden="true"></i><span>Saved automatically to TIA Admissions Sheet${escapeHtml(refText)}</span>`;
+      if (leadEl) {
+        leadEl.innerHTML = `Your ${escapeHtml(itemLabel)} has been recorded. You can also tap <strong>Continue on WhatsApp</strong> below for immediate chat support.`;
+      }
+    } else if (result.reason === 'unconfigured') {
+      pillEl.className = 'submit-status-pill fallback';
+      pillEl.innerHTML = `<i class="bi bi-info-circle-fill" aria-hidden="true"></i><span>Ready for WhatsApp / Email delivery (Sheet endpoint pending URL)</span>`;
+      if (leadEl) {
+        leadEl.innerHTML = `Your details are ready. Tap <strong>Continue on WhatsApp</strong> or <strong>Send via Email</strong> below to deliver your ${escapeHtml(itemLabel)} directly to Tweak Insights Academy.`;
+      }
+    } else {
+      pillEl.className = 'submit-status-pill warning';
+      pillEl.innerHTML = `<i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i><span>Cloud save unreachable right now — send via WhatsApp or Email below</span>`;
+      if (leadEl) {
+        leadEl.innerHTML = `We could not reach the registration server right now. Please tap <strong>Continue on WhatsApp</strong> or <strong>Send via Email</strong> below so we receive your ${escapeHtml(itemLabel)} immediately.`;
+      }
+    }
+  }
+
   function getFocusableElements(container) {
     return Array.from(
       container.querySelectorAll(
@@ -498,8 +558,9 @@
 
           <div class="confirmation-box" id="enroll-confirmation" tabindex="-1">
             <div class="confirm-check" aria-hidden="true"><i class="bi bi-check-lg"></i></div>
-            <h3 style="font-size: 1.35rem; margin-bottom: 8px;">Registration Prepared!</h3>
-            <p style="font-size: 0.92rem; color: var(--text-muted);">
+            <h3 style="font-size: 1.35rem; margin-bottom: 8px;">Registration Received!</h3>
+            <div class="submit-status-pill fallback" id="enroll-backend-status" role="status"></div>
+            <p id="enroll-confirm-lead" style="font-size: 0.92rem; color: var(--text-muted); margin-top: 6px;">
               Your details are ready. Tap <strong>Continue on WhatsApp</strong> or <strong>Send via Email</strong> below to deliver your registration directly to Tweak Insights Academy.
             </p>
             <div class="confirm-summary" id="confirm-summary-details"></div>
@@ -526,6 +587,8 @@
     const form = document.getElementById('tia-enroll-form');
     const errBanner = document.getElementById('enroll-form-errors');
     const confirmBox = document.getElementById('enroll-confirmation');
+    const backendStatusEl = document.getElementById('enroll-backend-status');
+    const confirmLeadEl = document.getElementById('enroll-confirm-lead');
     const summaryEl = document.getElementById('confirm-summary-details');
     const waLink = document.getElementById('confirm-whatsapp-link');
     const emailLink = document.getElementById('confirm-email-link');
@@ -534,6 +597,7 @@
 
     let lastFocusedElement = null;
     let lastFormattedMessage = '';
+    let isSubmitting = false;
 
     function clearFormErrors() {
       if (errBanner) {
@@ -622,8 +686,9 @@
       }
     });
 
-    form?.addEventListener('submit', (e) => {
+    form?.addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (isSubmitting) return;
       clearFormErrors();
 
       const fullNameEl = document.getElementById('enroll-fullname');
@@ -668,6 +733,33 @@
         return;
       }
 
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const originalBtnHtml = submitBtn ? submitBtn.innerHTML : '';
+      isSubmitting = true;
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<i class="bi bi-hourglass-split" aria-hidden="true"></i> Submitting...';
+      }
+
+      const backendResult = await submitToBackend({
+        formType: 'registration',
+        fullName,
+        phone,
+        email,
+        location,
+        course,
+        experience,
+        sourcePage: getCurrentPage()
+      });
+
+      isSubmitting = false;
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalBtnHtml;
+      }
+
+      applySubmissionStatus(backendStatusEl, confirmLeadEl, backendResult, 'registration');
+
       summaryEl.innerHTML = `
         <p><strong>Full Name:</strong> ${escapeHtml(fullName)}</p>
         <p><strong>Phone / WhatsApp:</strong> ${escapeHtml(phone)}</p>
@@ -684,7 +776,8 @@
         `• Email: ${email}\n` +
         `• Location: ${location}\n` +
         `• Preferred Course: ${course}\n` +
-        `• Experience Level: ${experience}`;
+        `• Experience Level: ${experience}` +
+        (backendResult.submissionId ? `\n• Ref ID: ${backendResult.submissionId}` : '');
 
       waLink.href = `https://wa.me/${encodeURIComponent(TIA_CONFIG.whatsappPrimary)}?text=${encodeURIComponent(lastFormattedMessage)}`;
       emailLink.href = `mailto:${TIA_CONFIG.email}?subject=${encodeURIComponent('TIA Course Registration: ' + course)}&body=${encodeURIComponent(lastFormattedMessage)}`;
@@ -1082,20 +1175,25 @@
     }
   }
 
-  function initInquiryForm(formId, confirmId, labelPrefix) {
+  function initInquiryForm(formId, confirmId, labelPrefix, formType) {
     const form = document.getElementById(formId);
     const confirm = document.getElementById(confirmId);
     if (!form || !confirm) return;
 
     const resetBtn = confirm.querySelector('[data-inquiry-reset]');
+    const statusPill = confirm.querySelector('[data-inquiry-status]');
+    const leadEl = confirm.querySelector('[data-inquiry-lead]');
+    let isSubmitting = false;
+
     resetBtn?.addEventListener('click', () => {
       form.style.display = 'block';
       confirm.classList.remove('visible');
     });
 
     form.setAttribute('novalidate', '');
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (isSubmitting) return;
       form.querySelectorAll('.invalid').forEach((el) => el.classList.remove('invalid'));
 
       const requiredControls = Array.from(form.querySelectorAll('[required]'));
@@ -1123,10 +1221,43 @@
 
       const data = new FormData(form);
       const entries = [];
+      const payload = { formType, sourcePage: getCurrentPage() };
       data.forEach((value, key) => {
-        entries.push(`${key}: ${String(value).trim()}`);
+        const clean = String(value).trim();
+        entries.push(`${key}: ${clean}`);
+        if (key === 'Contact Name') payload.contactName = clean;
+        else if (key === 'Organization') payload.organization = clean;
+        else if (key === 'Email') payload.email = clean;
+        else if (key === 'Phone/WhatsApp') payload.phone = clean;
+        else if (key === 'Collaboration Type') payload.collaborationType = clean;
+        else if (key === 'Proposal Summary') payload.proposalSummary = clean;
+        else if (key === 'Full Name') payload.fullName = clean;
+        else if (key === 'Subject') payload.subject = clean;
+        else if (key === 'Message') payload.message = clean;
       });
-      const text = `Hello Tweak Insights Academy (${labelPrefix}):\n` + entries.join('\n');
+
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const originalBtnHtml = submitBtn ? submitBtn.innerHTML : '';
+      isSubmitting = true;
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<i class="bi bi-hourglass-split" aria-hidden="true"></i> Sending...';
+      }
+
+      const backendResult = await submitToBackend(payload);
+
+      isSubmitting = false;
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalBtnHtml;
+      }
+
+      applySubmissionStatus(statusPill, leadEl, backendResult, labelPrefix.toLowerCase());
+
+      const text =
+        `Hello Tweak Insights Academy (${labelPrefix}):\n` +
+        entries.join('\n') +
+        (backendResult.submissionId ? `\nRef ID: ${backendResult.submissionId}` : '');
       const waBtn = confirm.querySelector('[data-inquiry-wa]');
       const mailBtn = confirm.querySelector('[data-inquiry-mail]');
       if (waBtn) {
@@ -1175,7 +1306,7 @@
       showAllByDefault: true
     });
 
-    initInquiryForm('partnership-inquiry-form', 'partnership-confirmation', 'Partnership Inquiry');
-    initInquiryForm('contact-inquiry-form', 'contact-confirmation', 'General Contact Inquiry');
+    initInquiryForm('partnership-inquiry-form', 'partnership-confirmation', 'Partnership Inquiry', 'partnership');
+    initInquiryForm('contact-inquiry-form', 'contact-confirmation', 'General Contact Inquiry', 'contact');
   });
 })();

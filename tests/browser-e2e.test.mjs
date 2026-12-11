@@ -19,9 +19,22 @@ const MIME = {
   '.txt': 'text/plain'
 };
 
+const capturedSubmissions = [];
+
 function startStaticServer() {
   const server = http.createServer((req, res) => {
     const urlPath = (req.url || '/').split('?')[0];
+    if (req.method === 'POST' && urlPath === '/mock-gas') {
+      let body = '';
+      req.on('data', (chunk) => { body += chunk; });
+      req.on('end', () => {
+        const parsed = JSON.parse(body);
+        capturedSubmissions.push(parsed);
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: true, submissionId: 'TIA-MOCK1234', sheet: 'Registrations' }));
+      });
+      return;
+    }
     const rel = urlPath === '/' ? 'index.html' : urlPath.replace(/^\/+/, '');
     const filePath = path.join(ROOT, rel);
     if (!filePath.startsWith(ROOT) || !fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
@@ -181,7 +194,7 @@ test('End-to-end layout, security, navigation, and modal verification across all
     await browser.cdp('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
     await browser.gotoAndReady(`${baseUrl}/index.html`);
 
-    const indexChecks = await browser.evalJs(`(() => {
+    const indexChecks = await browser.evalJs(`(async () => {
       const initialCards = document.querySelectorAll('#home-courses-grid .course-card').length;
       const search = document.getElementById('hero-course-search');
       search.value = 'Cyber';
@@ -215,7 +228,12 @@ test('End-to-end layout, security, navigation, and modal verification across all
       document.getElementById('enroll-email').value = 'amina@example.com';
       document.getElementById('enroll-location').value = 'Nigeria, Kano State';
       document.getElementById('tia-enroll-form').dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+      for (let i = 0; i < 40; i++) {
+        if (document.getElementById('enroll-confirmation').classList.contains('visible')) break;
+        await new Promise((r) => setTimeout(r, 25));
+      }
       const confirmVisible = document.getElementById('enroll-confirmation').classList.contains('visible');
+      const fallbackStatusOk = document.getElementById('enroll-backend-status').classList.contains('fallback');
       const waHref = document.getElementById('confirm-whatsapp-link').getAttribute('href');
       document.getElementById('close-enroll-modal').click();
 
@@ -235,6 +253,7 @@ test('End-to-end layout, security, navigation, and modal verification across all
         errBannerVisible,
         blockedInvalidConfirm,
         confirmVisible,
+        fallbackStatusOk,
         waHref,
         darkApplied,
         lightRestored
@@ -250,9 +269,37 @@ test('End-to-end layout, security, navigation, and modal verification across all
     assert.equal(indexChecks.errBannerVisible, true);
     assert.equal(indexChecks.blockedInvalidConfirm, true);
     assert.equal(indexChecks.confirmVisible, true);
+    assert.equal(indexChecks.fallbackStatusOk, true);
     assert.ok(indexChecks.waHref.startsWith('https://wa.me/2349121524809?text='));
     assert.equal(indexChecks.darkApplied, true);
     assert.equal(indexChecks.lightRestored, true);
+
+    // Backend POST test against same-origin mock endpoint
+    capturedSubmissions.length = 0;
+    const savedBackendRes = await browser.evalJs(`(async () => {
+      TIA_CONFIG.formEndpoint = '${baseUrl}/mock-gas';
+      document.querySelector('.btn-start-desktop[data-open-enroll]').click();
+      document.getElementById('enroll-fullname').value = 'Musa Bello';
+      document.getElementById('enroll-phone').value = '+2349121524809';
+      document.getElementById('enroll-email').value = 'musa@example.com';
+      document.getElementById('enroll-location').value = 'Nigeria, Kano State';
+      document.getElementById('enroll-course').value = 'Graphic Design & Brand Identity';
+      document.getElementById('tia-enroll-form').dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+      for (let i = 0; i < 40; i++) {
+        if (document.getElementById('enroll-confirmation').classList.contains('visible')) break;
+        await new Promise((r) => setTimeout(r, 50));
+      }
+      const savedClass = document.getElementById('enroll-backend-status').classList.contains('saved');
+      const statusText = document.getElementById('enroll-backend-status').textContent;
+      document.getElementById('close-enroll-modal').click();
+      TIA_CONFIG.formEndpoint = '';
+      return { savedClass, statusText };
+    })()`);
+    assert.equal(savedBackendRes.savedClass, true);
+    assert.match(savedBackendRes.statusText, /TIA-MOCK1234/);
+    assert.equal(capturedSubmissions.length, 1);
+    assert.equal(capturedSubmissions[0].formType, 'registration');
+    assert.equal(capturedSubmissions[0].course, 'Graphic Design & Brand Identity');
 
     // Invalid ?cat= fallback test on courses.html
     await browser.gotoAndReady(`${baseUrl}/courses.html?cat=NonExistentCategory`);
@@ -282,13 +329,17 @@ test('End-to-end layout, security, navigation, and modal verification across all
     // Contact inquiry form validation & submission
     await browser.cdp('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
     await browser.gotoAndReady(`${baseUrl}/contact.html`);
-    const contactFlow = await browser.evalJs(`(() => {
+    const contactFlow = await browser.evalJs(`(async () => {
       document.getElementById('contact-name').value = 'Musa Abubakar';
       document.getElementById('contact-phone').value = '+2349121524809';
       document.getElementById('contact-email').value = 'musa@example.com';
       document.getElementById('contact-subject').value = 'Cohort Dates';
       document.getElementById('contact-message').value = 'Please share the next schedule.';
       document.getElementById('contact-inquiry-form').dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+      for (let i = 0; i < 40; i++) {
+        if (document.getElementById('contact-confirmation').classList.contains('visible')) break;
+        await new Promise((r) => setTimeout(r, 50));
+      }
       const shown = document.getElementById('contact-confirmation').classList.contains('visible');
       const wa = document.querySelector('#contact-confirmation [data-inquiry-wa]').getAttribute('href');
       return { shown, waOk: wa.startsWith('https://wa.me/2349121524809?text=') };

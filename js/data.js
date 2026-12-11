@@ -16,6 +16,12 @@ const TIA_CONFIG = {
   whatsappPrimary: '2349121524809',
   whatsappSecondary: '2349066929110',
   /**
+   * Step 1 Form Backend: Paste your deployed Google Apps Script Web App URL (/exec) below.
+   * See backend/SETUP_FORM_BACKEND.md for the 4-step setup guide.
+   */
+  formEndpoint: '',
+  formTimeoutMs: 9000,
+  /**
    * Add your verified profile URLs inside `url` when ready.
    * Empty strings render as clearly marked "Coming Soon" slots without linking unofficial accounts.
    */
