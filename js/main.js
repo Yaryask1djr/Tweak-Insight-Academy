@@ -224,7 +224,7 @@
       <header class="site-header">
         <div class="container nav-inner">
           <a href="index.html" class="brand-lockup" aria-label="Tweak Insights Academy Home">
-            <img src="assets/images/tia-logo.webp" alt="Tweak Insights Academy Logo" class="brand-logo-img" width="510" height="510" decoding="async" />
+            <img src="assets/images/tia-logo-96.webp" alt="Tweak Insights Academy Logo" class="brand-logo-img" width="96" height="96" decoding="async" />
             <div class="brand-text">
               <span class="brand-name">${escapeHtml(TIA_CONFIG.brandName)}</span>
               <span class="brand-tagline">${escapeHtml(TIA_CONFIG.tagline)}</span>
@@ -254,7 +254,7 @@
       <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile Navigation" aria-hidden="true" inert>
         <div class="mobile-drawer-head">
           <a href="index.html" class="brand-lockup">
-            <img src="assets/images/tia-logo.webp" alt="TIA Logo" class="brand-logo-img" width="510" height="510" decoding="async" />
+            <img src="assets/images/tia-logo-96.webp" alt="TIA Logo" class="brand-logo-img" width="96" height="96" decoding="async" />
             <div class="brand-text">
               <span class="brand-name">${escapeHtml(TIA_CONFIG.brandName)}</span>
               <span class="brand-tagline">${escapeHtml(TIA_CONFIG.tagline)}</span>
@@ -383,7 +383,7 @@
           <div class="footer-grid">
             <div>
               <div class="brand-lockup" style="margin-bottom: 14px;">
-                <img src="assets/images/tia-logo.webp" alt="TIA Logo" class="brand-logo-img" width="510" height="510" decoding="async" />
+                <img src="assets/images/tia-logo-96.webp" alt="TIA Logo" class="brand-logo-img" width="96" height="96" decoding="async" />
                 <div class="brand-text">
                   <span class="brand-name" style="color: #ffffff;">${escapeHtml(TIA_CONFIG.brandName)}</span>
                   <span class="brand-tagline">${escapeHtml(TIA_CONFIG.tagline)}</span>

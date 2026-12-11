@@ -103,9 +103,18 @@ test('Google Apps Script backend defines all 3 sheets, formula guard, locking, a
   assert.match(gs, /welcomeEmailSent/);
 });
 
-test('Operational config files (robots.txt, vercel.json) and OG banner exist', () => {
+test('Operational config files, OG banner, 96px logo, and deploy exclusions exist', () => {
   assert.ok(fs.existsSync(path.join(ROOT, 'robots.txt')));
   assert.ok(fs.existsSync(path.join(ROOT, 'assets/images/tia-og-banner.png')));
+  const logo96Path = path.join(ROOT, 'assets/images/tia-logo-96.webp');
+  assert.ok(fs.existsSync(logo96Path));
+  assert.ok(fs.statSync(logo96Path).size < 10240, 'tia-logo-96.webp should stay under 10 KB');
+
+  const vercelIgnore = fs.readFileSync(path.join(ROOT, '.vercelignore'), 'utf8');
+  assert.match(vercelIgnore, /tests/);
+  assert.match(vercelIgnore, /Tweak Insights Academy logo\.webp/);
+  assert.match(vercelIgnore, /Tweak Insights Academy bod\.webp/);
+  assert.ok(fs.existsSync(path.join(ROOT, 'scripts/build-dist.mjs')));
   assert.ok(fs.existsSync(path.join(ROOT, 'assets/vendor/fonts/fonts.css')));
   assert.ok(fs.existsSync(path.join(ROOT, 'assets/vendor/bootstrap-icons/bootstrap-icons.min.css')));
   assert.ok(fs.existsSync(path.join(ROOT, 'assets/vendor/bootstrap-icons/fonts/bootstrap-icons.woff2')));
