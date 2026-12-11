@@ -33,7 +33,9 @@ test('All HTML pages exist and enforce security/accessibility baseline tags', ()
     assert.match(html, /<script src="js\/theme-init\.js"><\/script>/, `${file} missing theme-init.js`);
     assert.match(html, /href="#main-content" class="skip-link"/, `${file} missing skip link`);
     assert.match(html, /<main id="main-content">/, `${file} missing #main-content landmark`);
-    assert.match(html, /bootstrap-icons@1\.11\.3\/font\/bootstrap-icons\.min\.css"\s+integrity="sha384-/, `${file} missing CDN SRI integrity`);
+    assert.match(html, /href="assets\/vendor\/fonts\/fonts\.css"/, `${file} missing local fonts.css`);
+    assert.match(html, /href="assets\/vendor\/bootstrap-icons\/bootstrap-icons\.min\.css"/, `${file} missing local bootstrap-icons`);
+    assert.doesNotMatch(html, /fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.jsdelivr\.net/, `${file} still references external font/icon CDNs`);
 
     // Check every target="_blank" has noopener noreferrer
     const blankMatches = [...html.matchAll(/<a\b[^>]*target="_blank"[^>]*>/g)];
@@ -104,6 +106,14 @@ test('Google Apps Script backend defines all 3 sheets, formula guard, locking, a
 test('Operational config files (robots.txt, vercel.json) and OG banner exist', () => {
   assert.ok(fs.existsSync(path.join(ROOT, 'robots.txt')));
   assert.ok(fs.existsSync(path.join(ROOT, 'assets/images/tia-og-banner.png')));
+  assert.ok(fs.existsSync(path.join(ROOT, 'assets/vendor/fonts/fonts.css')));
+  assert.ok(fs.existsSync(path.join(ROOT, 'assets/vendor/bootstrap-icons/bootstrap-icons.min.css')));
+  assert.ok(fs.existsSync(path.join(ROOT, 'assets/vendor/bootstrap-icons/fonts/bootstrap-icons.woff2')));
+  const fontsCss = fs.readFileSync(path.join(ROOT, 'assets/vendor/fonts/fonts.css'), 'utf8');
+  for (const m of fontsCss.matchAll(/url\(([^)]+)\)/g)) {
+    const fileRef = m[1].replace(/['"]/g, '');
+    assert.ok(fs.existsSync(path.join(ROOT, 'assets/vendor/fonts', fileRef)), `Missing local font file ${fileRef}`);
+  }
   const vercel = JSON.parse(fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8'));
   const headers = vercel.headers?.[0]?.headers || [];
   const keys = new Set(headers.map((h) => h.key));

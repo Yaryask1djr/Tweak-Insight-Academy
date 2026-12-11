@@ -15,6 +15,8 @@ const MIME = {
   '.js': 'application/javascript; charset=utf-8',
   '.webp': 'image/webp',
   '.png': 'image/png',
+  '.woff2': 'font/woff2',
+  '.woff': 'font/woff',
   '.json': 'application/json',
   '.txt': 'text/plain'
 };
@@ -169,10 +171,32 @@ test('End-to-end layout, security, navigation, and modal verification across all
       const exceptions = browser.events.filter((e) => e.method === 'Runtime.exceptionThrown');
       assert.equal(exceptions.length, 0, `${p} threw runtime exceptions`);
 
+      const failedRequests = browser.events.filter((e) => e.method === 'Network.loadingFailed' && !e.params.canceled);
+      assert.equal(failedRequests.length, 0, `${p} had failed network requests`);
+
+      const externalFontOrIconReqs = browser.events.filter(
+        (e) =>
+          e.method === 'Network.requestWillBeSent' &&
+          /fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.jsdelivr\.net/.test(e.params?.request?.url || '')
+      );
+      assert.equal(externalFontOrIconReqs.length, 0, `${p} attempted external CDN font/icon requests`);
+
       const cspViolations = browser.events.filter(
         (e) => e.method === 'Runtime.consoleAPICalled' && JSON.stringify(e.params).includes('Content Security Policy')
       );
       assert.equal(cspViolations.length, 0, `${p} triggered CSP violation`);
+
+      const fontCheck = await browser.evalJs(`(async () => {
+        await document.fonts.ready;
+        return {
+          montserrat: document.fonts.check('700 16px Montserrat'),
+          roboto: document.fonts.check('400 16px Roboto'),
+          bi: document.fonts.check('16px bootstrap-icons')
+        };
+      })()`);
+      assert.equal(fontCheck.montserrat, true, `${p} Montserrat local font not loaded`);
+      assert.equal(fontCheck.roboto, true, `${p} Roboto local font not loaded`);
+      assert.equal(fontCheck.bi, true, `${p} bootstrap-icons local font not loaded`);
 
       for (const vp of viewports) {
         await browser.cdp('Emulation.setDeviceMetricsOverride', { width: vp.width, height: vp.height, deviceScaleFactor: 1, mobile: vp.mobile });
