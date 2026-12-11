@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Courses | Tweak Insights Academy (TIA)</title>
+  <meta name="description" content="Browse all 9+ core digital skills and technology courses at Tweak Insights Academy — Graphic Design, Video Editing, Web Development, Data Science, AI, UI/UX, and Smartphone Content Creation." />
+  <link rel="icon" type="image/webp" href="assets/images/tia-logo.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main>
+    <section class="grid-canvas page-banner">
+      <div class="container">
+        <span class="section-eyebrow">Practical Digital Education</span>
+        <h1>Our Courses &amp; Core Training Areas</h1>
+        <p>
+          Explore structured, hands-on training across design, software, data, AI, and digital entrepreneurship—designed for both smartphone and computer learners.
+        </p>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 26px;">
+          <div class="search-pill" style="max-width: 420px; margin: 0;">
+            <i class="bi bi-search"></i>
+            <input type="text" id="courses-page-search" placeholder="Search by skill, topic, or keyword..." aria-label="Search all courses" />
+            <button type="button" class="search-clear-btn" id="courses-page-clear" aria-label="Clear search">
+              <i class="bi bi-x"></i>
+            </button>
+          </div>
+
+          <select id="courses-device-filter" class="form-control" style="width: auto; min-width: 210px; border-radius: 999px;" aria-label="Filter by learning device">
+            <option value="All">All Devices (Smartphone &amp; PC)</option>
+            <option value="Smartphone">Smartphone Friendly</option>
+            <option value="PC">PC / Laptop Required</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad">
+      <div class="container">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 18px;">
+          <div class="filter-pills" id="courses-page-categories" style="margin-bottom: 0;"></div>
+          <span id="courses-count-label" style="font-size: 0.88rem; color: var(--text-soft); font-weight: 600;"></span>
+        </div>
+
+        <div class="courses-grid" id="all-courses-grid"></div>
+
+        <div id="courses-page-empty" style="display: none; text-align: center; padding: 40px; background: var(--surface); border-radius: 16px; border: 1px solid var(--border); margin-top: 20px;">
+          <h3 style="margin-bottom: 8px;">No matching courses found</h3>
+          <p style="color: var(--text-muted); margin-bottom: 16px;">Clear your filters or register directly so our team can recommend the right track for you.</p>
+          <button type="button" class="btn btn-primary" data-open-enroll>Open Registration Form</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <section class="alt-surface section-pad">
+      <div class="container" style="text-align: center; max-width: 720px;">
+        <span class="section-eyebrow">Need Guidance?</span>
+        <h2 class="section-title" style="margin-bottom: 12px;">Not Sure Which Course to Pick?</h2>
+        <p style="color: var(--text-muted); margin-bottom: 24px;">
+          Submit our quick registration form or chat directly with Tweak Insights Academy on WhatsApp so we can match you with the best cohort based on your goals and device.
+        </p>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;">
+          <button type="button" class="btn btn-primary" data-open-enroll>
+            <i class="bi bi-mortarboard-fill"></i> Start Learning
+          </button>
+          <a href="https://wa.me/2349121524809?text=Hello%20TIA,%20I%20need%20guidance%20choosing%20a%20course." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+            <i class="bi bi-whatsapp"></i> Ask on WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

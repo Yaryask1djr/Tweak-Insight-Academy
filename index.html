@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tweak Insights Academy (TIA) | Learn | Create | Grow</title>
+  <meta name="description" content="Tweak Insights Academy (TIA) is a Nigerian digital skills training and technology education organisation established in 2020 in Kano State, with over 15,000 learners trained." />
+  <link rel="icon" type="image/webp" href="assets/images/tia-logo.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="grid-canvas hero-section">
+      <div class="container">
+        <!-- Live Course Search Bar -->
+        <div class="hero-search-wrap">
+          <div class="search-pill" role="search">
+            <i class="bi bi-search"></i>
+            <input type="text" id="hero-course-search" placeholder="Search courses (e.g., Graphic Design, AI, Web)..." aria-label="Search courses" />
+            <button type="button" class="search-clear-btn" id="hero-search-clear" aria-label="Clear search">
+              <i class="bi bi-x"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-grid">
+          <div>
+            <span class="swing-badge">
+              <i class="bi bi-award-fill"></i>
+              LEARN | CREATE | GROW &bull; EST. 2020
+            </span>
+
+            <h1 class="hero-title">
+              Practical <span class="accent-blue">Digital Skills</span> for Careers, Creativity &amp; <span class="accent-orange">Growth</span>
+            </h1>
+
+            <p class="hero-subtitle">
+              Tweak Insights Academy (TIA) equips young people, students, women, and entrepreneurs with practical technology education—delivered online through accessible smartphones and computers.
+            </p>
+
+            <div class="hero-cta-row">
+              <button type="button" class="btn btn-primary" data-open-enroll>
+                <i class="bi bi-mortarboard-fill"></i> Start Learning
+              </button>
+              <a href="courses.html" class="btn btn-soft">
+                Explore All Courses <i class="bi bi-arrow-right"></i>
+              </a>
+              <a href="https://wa.me/2349121524809?text=Hello%20Tweak%20Insights%20Academy,%20I%20would%20like%20to%20inquire%20about%20joining%20a%20course." target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                <i class="bi bi-whatsapp"></i> WhatsApp TIA
+              </a>
+            </div>
+
+            <ul class="hero-bullets">
+              <li>
+                <i class="bi bi-phone-fill"></i>
+                <span><strong>Smartphone &amp; Computer Friendly</strong> — start learning without expensive hardware barriers</span>
+              </li>
+              <li>
+                <i class="bi bi-laptop"></i>
+                <span><strong>Online Training &amp; Practical Tutorials</strong> — hands-on projects with real-world mentorship</span>
+              </li>
+              <li>
+                <i class="bi bi-people-fill"></i>
+                <span><strong>15,000+ Learners Trained</strong> since 2020 from Kano State across Nigeria and beyond</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Interactive Device Showcase -->
+          <div class="showcase-wrap">
+            <div class="laptop-frame">
+              <div class="laptop-topbar">
+                <div class="traffic-lights">
+                  <span></span><span></span><span></span>
+                </div>
+                <span class="laptop-url">academy.tweakinsights.ng</span>
+                <span style="font-size: 0.72rem; color: #94a3b8;">TIA Portal</span>
+              </div>
+
+              <div class="laptop-screen">
+                <!-- Tab 1: Smartphone Studio -->
+                <div class="showcase-panel active" id="panel-studio">
+                  <div class="screen-header-row">
+                    <div>
+                      <strong style="font-family: Montserrat, sans-serif; font-size: 0.95rem;">Smartphone Learning Studio</strong>
+                      <div style="font-size: 0.76rem; color: var(--text-soft);">Graphic Design &amp; Mobile Content Track</div>
+                    </div>
+                    <span class="screen-pill">Smartphone + PC</span>
+                  </div>
+
+                  <div class="mini-card">
+                    <div style="display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 8px;">
+                      <span><strong>Module 3:</strong> Brand Flyer &amp; Social Campaign</span>
+                      <span style="color: var(--orange); font-weight: 700;">Practical Project</span>
+                    </div>
+                    <div class="progress-track">
+                      <div class="progress-fill"></div>
+                    </div>
+                    <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 8px;">
+                      Step-by-step mobile design workflow with typography, color balance &amp; export checklist.
+                    </p>
+                  </div>
+
+                  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div class="mini-card">
+                      <i class="bi bi-palette-fill" style="color: var(--primary);"></i>
+                      <strong style="display: block; font-size: 0.82rem; margin-top: 4px;">Logo &amp; Branding</strong>
+                      <span style="font-size: 0.75rem; color: var(--text-soft);">6 guided lessons</span>
+                    </div>
+                    <div class="mini-card">
+                      <i class="bi bi-camera-reels-fill" style="color: var(--orange);"></i>
+                      <strong style="display: block; font-size: 0.82rem; margin-top: 4px;">Mobile Reels</strong>
+                      <span style="font-size: 0.75rem; color: var(--text-soft);">Motion &amp; storytelling</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Tab 2: Course Tracks -->
+                <div class="showcase-panel" id="panel-tracks">
+                  <div class="screen-header-row">
+                    <div>
+                      <strong style="font-family: Montserrat, sans-serif; font-size: 0.95rem;">9 Core Digital Training Areas</strong>
+                      <div style="font-size: 0.76rem; color: var(--text-soft);">Beginner to Career-Ready Pathways</div>
+                    </div>
+                    <span class="screen-pill">15,000+ Trained</span>
+                  </div>
+
+                  <div class="mini-card" style="display: flex; flex-direction: column; gap: 8px;">
+                    <div style="display: flex; justify-content: space-between; font-size: 0.82rem;">
+                      <span><i class="bi bi-code-slash" style="color: var(--primary);"></i> Web Development</span>
+                      <span style="color: var(--green-ok); font-weight: 600;">Active Cohort</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; font-size: 0.82rem;">
+                      <span><i class="bi bi-bar-chart-line-fill" style="color: var(--orange);"></i> Data Science &amp; Analysis</span>
+                      <span style="color: var(--green-ok); font-weight: 600;">Active Cohort</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; font-size: 0.82rem;">
+                      <span><i class="bi bi-cpu-fill" style="color: var(--gold);"></i> Artificial Intelligence</span>
+                      <span style="color: var(--green-ok); font-weight: 600;">Active Cohort</span>
+                    </div>
+                  </div>
+
+                  <div class="studio-terminal">
+                    <div>$ tia-track --select "UI/UX &amp; Digital Marketing"</div>
+                    <div class="ok">&#10003; Practical tutorials unlocked</div>
+                    <div class="ok">&#10003; Instructor mentorship &amp; real projects ready</div>
+                  </div>
+                </div>
+
+                <!-- Tab 3: Mentorship -->
+                <div class="showcase-panel" id="panel-mentorship">
+                  <div class="screen-header-row">
+                    <div>
+                      <strong style="font-family: Montserrat, sans-serif; font-size: 0.95rem;">Instructor Mentorship &amp; Review</strong>
+                      <div style="font-size: 0.76rem; color: var(--text-soft);">Learn | Create | Grow</div>
+                    </div>
+                    <span class="screen-pill">Guided Support</span>
+                  </div>
+
+                  <div class="chat-bubble-user">
+                    I only have my smartphone right now. Can I complete the Graphic Design &amp; Content Creation assignments?
+                  </div>
+
+                  <div class="chat-bubble-mentor">
+                    <strong>TIA Mentor:</strong> Yes! Start with Module 1 on mobile layout, upload your flyer draft here, and our instructors will review your spacing and typography step by step.
+                  </div>
+
+                  <div class="mini-card" style="display: flex; align-items: center; justify-content: space-between; font-size: 0.8rem;">
+                    <span><i class="bi bi-patch-check-fill" style="color: var(--green-ok);"></i> Continuous Learning Community</span>
+                    <strong style="color: var(--primary);">Kano &amp; Online</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="laptop-base"></div>
+
+            <div class="showcase-tabs" role="tablist" aria-label="Academy Experience Preview">
+              <button type="button" class="showcase-tab-btn active" role="tab">
+                <i class="bi bi-phone"></i> Smartphone Studio
+              </button>
+              <button type="button" class="showcase-tab-btn" role="tab">
+                <i class="bi bi-grid-fill"></i> Course Tracks
+              </button>
+              <button type="button" class="showcase-tab-btn" role="tab">
+                <i class="bi bi-chat-dots-fill"></i> Mentorship
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Angled Navy Stats Ribbon -->
+    <section class="stats-ribbon" aria-label="Key Impact Metrics">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-item">
+            <div class="stat-value">15,000<span>+</span></div>
+            <div class="stat-label">Learners Trained Across Nigeria</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value">9<span>+</span></div>
+            <div class="stat-label">Core Digital &amp; Tech Skill Areas</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value">1,000<span>+</span></div>
+            <div class="stat-label">ADUSTECH Students Empowered</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value">Est. <span>2020</span></div>
+            <div class="stat-label">Head Office: Kano State, Nigeria</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filterable Courses Section -->
+    <section class="section-pad" id="courses">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Our Core Training Areas</span>
+            <h2 class="section-title">Explore Practical Courses</h2>
+            <p class="section-desc">
+              Gain market-ready digital competencies designed for students, young entrepreneurs, women, job seekers, and small business owners.
+            </p>
+          </div>
+          <a href="courses.html" class="btn btn-outline">Full Curriculum <i class="bi bi-arrow-right"></i></a>
+        </div>
+
+        <div class="filter-pills" id="home-course-categories" aria-label="Filter Courses by Category"></div>
+        <div class="courses-grid" id="home-courses-grid"></div>
+
+        <div id="home-courses-empty" style="display: none; text-align: center; padding: 36px; background: var(--surface); border-radius: 16px; border: 1px solid var(--border); margin-top: 16px;">
+          <p style="font-weight: 600;">No courses matched your search.</p>
+          <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 6px;">Try searching for Graphic Design, Video Editing, Web Development, Data Science, AI, or UI/UX.</p>
+        </div>
+
+        <div class="courses-more-wrap">
+          <button type="button" class="btn btn-outline" id="home-show-more-courses">Show All 12 Courses</button>
+          <button type="button" class="btn btn-primary" data-open-enroll>Start Learning Today</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gradient-Bordered Vision & Community Impact Spotlight -->
+    <section class="grid-canvas section-pad">
+      <div class="container">
+        <div class="spotlight-outer">
+          <div class="spotlight-inner">
+            <div>
+              <span class="for-everyone-pill">
+                <i class="bi bi-people-fill"></i> Accessible to Everyone &bull; Imagine it. Create it.
+              </span>
+              <h2 class="section-title" style="margin-bottom: 14px;">
+                Bridging the Digital Divide from Kano to the Global Economy
+              </h2>
+              <p style="color: var(--text-muted);">
+                At Tweak Insights Academy, our mission is to provide accessible, affordable, and practical technology education that prepares individuals for real careers, entrepreneurship, and innovation—whether you learn on a computer or a smartphone.
+              </p>
+
+              <div class="audience-chips" id="audience-chips"></div>
+
+              <div class="avatar-stack-row">
+                <div class="avatar-stack" aria-hidden="true">
+                  <span>AA</span><span>SI</span><span>MF</span><span>YA</span><span>RB</span>
+                </div>
+                <span style="font-size: 0.88rem; color: var(--text-muted);">
+                  <strong>15,000+ learners trained</strong> since 2020, including 1,000+ ADUSTECH students.
+                </span>
+              </div>
+
+              <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+                <button type="button" class="btn btn-orange" data-open-enroll>
+                  <i class="bi bi-rocket-takeoff-fill"></i> Register Now
+                </button>
+                <a href="impact.html" class="btn btn-soft">
+                  Projects &amp; Impact <i class="bi bi-arrow-right"></i>
+                </a>
+              </div>
+            </div>
+
+            <div class="poster-frame">
+              <img src="assets/images/tia-board-poster.webp" alt="Tweak Insights Academy ADUSTECH 1,000 Students Empowerment & Team Poster" loading="lazy" />
+              <div class="poster-caption">
+                <strong>ADUSTECH Faculties Pro Forum:</strong> Empowering 1,000 students with graphic design skills alongside the 11-member TIA leadership &amp; specialist team.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6-Step Training Approach -->
+    <section class="alt-surface section-pad" id="approach">
+      <div class="container">
+        <div class="section-header center">
+          <span class="section-eyebrow">Our Training Approach</span>
+          <h2 class="section-title">How You Learn, Create &amp; Grow at TIA</h2>
+          <p class="section-desc">
+            Our objective is not just to introduce you to technology, but to help you build practical abilities you can apply in real-life situations.
+          </p>
+        </div>
+
+        <div class="steps-grid" id="approach-grid"></div>
+
+        <div style="text-align: center; margin-top: 34px;">
+          <button type="button" class="btn btn-primary" data-open-enroll>Start Your Learning Journey</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Leadership & Team Preview -->
+    <section class="section-pad">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Our Leadership &amp; Faculty</span>
+            <h2 class="section-title">Guided by Practical Educators &amp; Creators</h2>
+            <p class="section-desc">
+              Founded by Abdulmumin Ibrahim Aboki alongside dedicated co-founders and pro instructors across UI/UX, video editing, and graphic design.
+            </p>
+          </div>
+          <a href="team.html" class="btn btn-outline">Meet All 11 Team Members <i class="bi bi-arrow-right"></i></a>
+        </div>
+
+        <div class="team-grid" id="home-team-preview"></div>
+      </div>
+    </section>
+
+    <!-- Testimonials Carousel -->
+    <section class="alt-surface section-pad">
+      <div class="container">
+        <div class="section-header center">
+          <span class="section-eyebrow">Learner Stories</span>
+          <h2 class="section-title">What Our Learners &amp; Community Say</h2>
+          <p class="section-desc">
+            Real feedback from students, entrepreneurs, and campus participants across TIA programmes.
+          </p>
+        </div>
+
+        <div class="testimonials-track" id="testimonials-track"></div>
+      </div>
+    </section>
+
+    <!-- Partnership Callout -->
+    <section class="grid-canvas section-pad">
+      <div class="container">
+        <div class="info-card" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding: 36px; border-left: 5px solid var(--gold);">
+          <div style="max-width: 680px;">
+            <span class="section-eyebrow">Partnerships &amp; Collaborations</span>
+            <h2 class="section-title" style="font-size: 1.75rem; margin-bottom: 10px;">
+              Partner With Tweak Insights Academy
+            </h2>
+            <p style="color: var(--text-muted);">
+              We collaborate with local and international organizations, universities, technology companies, and development agencies on joint digital skills training, international certifications, and youth empowerment initiatives.
+            </p>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+            <a href="partnerships.html" class="btn btn-navy">Explore Partnerships</a>
+            <a href="contact.html" class="btn btn-soft">Contact TIA</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Accordion -->
+    <section class="alt-surface section-pad" id="faq">
+      <div class="container" style="max-width: 920px;">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">FAQ</span>
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <p class="section-desc">Everything you need to know about learning with TIA or partnering with our team.</p>
+          </div>
+        </div>
+        <div class="faq-list" id="faq-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
