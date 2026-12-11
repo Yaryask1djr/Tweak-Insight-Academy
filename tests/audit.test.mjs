@@ -80,7 +80,7 @@ test('data.js invariants match Tweak Insights Academy requirements', () => {
   assert.equal(typeof TIA_CONFIG.formEndpoint, 'string');
 });
 
-test('Google Apps Script backend defines all 3 sheets, formula guard, and locking', () => {
+test('Google Apps Script backend defines all 3 sheets, formula guard, locking, and welcome email', () => {
   const gs = fs.readFileSync(path.join(ROOT, 'backend/google-apps-script.gs'), 'utf8');
   assert.match(gs, /Registrations/);
   assert.match(gs, /Partnerships/);
@@ -88,6 +88,11 @@ test('Google Apps Script backend defines all 3 sheets, formula guard, and lockin
   assert.match(gs, /LockService\.getScriptLock/);
   assert.match(gs, /function safeCell/);
   assert.match(gs, /function doPost/);
+  assert.match(gs, /TIA_EMAIL_CONFIG/);
+  assert.match(gs, /function sendWelcomeEmail/);
+  assert.match(gs, /function escapeEmailHtml/);
+  assert.match(gs, /MailApp\.sendEmail/);
+  assert.match(gs, /welcomeEmailSent/);
 });
 
 test('Operational config files (robots.txt, vercel.json) are valid', () => {

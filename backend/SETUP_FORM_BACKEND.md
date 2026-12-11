@@ -26,3 +26,7 @@ Follow these steps once to connect all 3 website forms (**Course Registration**,
      formEndpoint: 'https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec',
      ```
    - Save `js/data.js`. Every submission will now automatically create/append to the **Registrations**, **Partnerships**, and **Inquiries** tabs in your Google Sheet!
+
+5. **Customize Automated Welcome Email & Cohort Dates**
+   - When deploying, Google will prompt you to authorize both **Google Sheets** and **Send email (`MailApp`)** permissions so TIA can automatically send branded Navy & Gold welcome emails to learners and instant alerts to `abdulmuminaboki54@gmail.com`.
+   - To update cohort schedule text or toggle alerts, edit `TIA_EMAIL_CONFIG` at the top of `backend/google-apps-script.gs` (`nextCohortLabel`, `sendStudentWelcome`, `sendAdminAlert`) and re-deploy (`Deploy → Manage deployments → Edit → New version`).

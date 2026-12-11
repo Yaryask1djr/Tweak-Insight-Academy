@@ -99,7 +99,8 @@
         return {
           saved: true,
           submissionId: String(data.submissionId || ''),
-          sheet: String(data.sheet || '')
+          sheet: String(data.sheet || ''),
+          welcomeEmailSent: Boolean(data.welcomeEmailSent)
         };
       }
       return { saved: false, reason: 'server', error: data && data.error ? String(data.error) : '' };
@@ -114,10 +115,13 @@
     if (!pillEl) return;
     if (result.saved) {
       const refText = result.submissionId ? ` (Ref: ${result.submissionId})` : '';
+      const emailNote = result.welcomeEmailSent ? ' & Welcome Email sent to your inbox' : '';
       pillEl.className = 'submit-status-pill saved';
-      pillEl.innerHTML = `<i class="bi bi-cloud-check-fill" aria-hidden="true"></i><span>Saved automatically to TIA Admissions Sheet${escapeHtml(refText)}</span>`;
+      pillEl.innerHTML = `<i class="bi bi-cloud-check-fill" aria-hidden="true"></i><span>Saved to TIA Admissions Sheet${escapeHtml(emailNote)}${escapeHtml(refText)}</span>`;
       if (leadEl) {
-        leadEl.innerHTML = `Your ${escapeHtml(itemLabel)} has been recorded. You can also tap <strong>Continue on WhatsApp</strong> below for immediate chat support.`;
+        leadEl.innerHTML = result.welcomeEmailSent
+          ? `Your ${escapeHtml(itemLabel)} is confirmed, and an automated <strong>Welcome Email</strong> with onboarding instructions has been sent to your email address. You can also tap <strong>Continue on WhatsApp</strong> below.`
+          : `Your ${escapeHtml(itemLabel)} has been recorded. You can also tap <strong>Continue on WhatsApp</strong> below for immediate chat support.`;
       }
     } else if (result.reason === 'unconfigured') {
       pillEl.className = 'submit-status-pill fallback';

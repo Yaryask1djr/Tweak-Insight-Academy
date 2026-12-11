@@ -31,7 +31,7 @@ function startStaticServer() {
         const parsed = JSON.parse(body);
         capturedSubmissions.push(parsed);
         res.writeHead(200, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify({ ok: true, submissionId: 'TIA-MOCK1234', sheet: 'Registrations' }));
+        res.end(JSON.stringify({ ok: true, submissionId: 'TIA-MOCK1234', sheet: 'Registrations', welcomeEmailSent: true }));
       });
       return;
     }
@@ -291,12 +291,15 @@ test('End-to-end layout, security, navigation, and modal verification across all
       }
       const savedClass = document.getElementById('enroll-backend-status').classList.contains('saved');
       const statusText = document.getElementById('enroll-backend-status').textContent;
+      const leadText = document.getElementById('enroll-confirm-lead').textContent;
       document.getElementById('close-enroll-modal').click();
       TIA_CONFIG.formEndpoint = '';
-      return { savedClass, statusText };
+      return { savedClass, statusText, leadText };
     })()`);
     assert.equal(savedBackendRes.savedClass, true);
     assert.match(savedBackendRes.statusText, /TIA-MOCK1234/);
+    assert.match(savedBackendRes.statusText, /Welcome Email sent/);
+    assert.match(savedBackendRes.leadText, /Welcome Email/);
     assert.equal(capturedSubmissions.length, 1);
     assert.equal(capturedSubmissions[0].formType, 'registration');
     assert.equal(capturedSubmissions[0].course, 'Graphic Design & Brand Identity');
