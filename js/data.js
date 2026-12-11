@@ -38,7 +38,7 @@ const TIA_COURSES = [
     format: 'Online + Practical Projects',
     badge: 'Core Track',
     icon: 'bi-palette-fill',
-    accent: 'blue',
+    accent: 'navy',
     summary:
       'Master digital graphics, visual communication, brand identity, logo creation, and high-converting social media flyers.',
     outcomes: [
@@ -57,7 +57,7 @@ const TIA_COURSES = [
     format: 'Online + Practical Projects',
     badge: 'Popular',
     icon: 'bi-camera-reels-fill',
-    accent: 'orange',
+    accent: 'navy-gold',
     summary:
       'Create promotional videos, engaging reels, motion graphics, and visual effects using both smartphones and computers.',
     outcomes: [
@@ -76,7 +76,7 @@ const TIA_COURSES = [
     format: 'Online + Mentorship',
     badge: 'Core Track',
     icon: 'bi-code-slash',
-    accent: 'navy',
+    accent: 'royal-navy',
     summary:
       'Learn how modern websites are designed, coded, launched, and maintained—from core web technologies to live deployment.',
     outcomes: [
@@ -114,7 +114,7 @@ const TIA_COURSES = [
     format: 'Online + Mentorship',
     badge: 'Core Track',
     icon: 'bi-bar-chart-line-fill',
-    accent: 'blue',
+    accent: 'navy',
     summary:
       'Turn raw numbers into clear decisions through data analytics, processing, visualization, and structured reporting.',
     outcomes: [
@@ -133,7 +133,7 @@ const TIA_COURSES = [
     format: 'Online + Practical Tutorials',
     badge: 'In Demand',
     icon: 'bi-cpu-fill',
-    accent: 'orange',
+    accent: 'navy-gold',
     summary:
       'Harness modern AI tools and practical artificial intelligence workflows to supercharge learning, creativity, and daily productivity.',
     outcomes: [
@@ -152,7 +152,7 @@ const TIA_COURSES = [
     format: 'Online + Mentorship',
     badge: 'Core Track',
     icon: 'bi-layout-text-window-reverse',
-    accent: 'navy',
+    accent: 'royal-navy',
     summary:
       'Design intuitive apps and digital products grounded in user interface craft and real-world user experience principles.',
     outcomes: [
@@ -190,7 +190,7 @@ const TIA_COURSES = [
     format: 'Online + Tutorials',
     badge: 'Essential Skill',
     icon: 'bi-shield-lock-fill',
-    accent: 'navy',
+    accent: 'royal-navy',
     summary:
       'Build rock-solid computer appreciation, digital literacy, and essential cybersecurity awareness for safe personal and business tech use.',
     outcomes: [
@@ -209,7 +209,7 @@ const TIA_COURSES = [
     format: 'Practical Tutorials',
     badge: 'Creative Track',
     icon: 'bi-film',
-    accent: 'orange',
+    accent: 'navy-gold',
     summary:
       'Bring characters and stories to life with accessible 3D cartoon animation fundamentals tailored for young creators and storytellers.',
     outcomes: [
@@ -228,7 +228,7 @@ const TIA_COURSES = [
     format: 'Online + Mentorship',
     badge: 'Entrepreneurship',
     icon: 'bi-graph-up-arrow',
-    accent: 'blue',
+    accent: 'navy',
     summary:
       'Learn ethical affiliate marketing, audience trust-building, and digital product promotion strategies to unlock online income streams.',
     outcomes: [
@@ -283,7 +283,7 @@ const TIA_TEAM = [
     tier: 'leadership',
     specialty: 'Academy Strategy & Training Operations',
     initials: 'SI',
-    theme: 'blue',
+    theme: 'royal-navy',
     photo: '',
     bio: 'Co-founder supporting curriculum quality, student outreach, and organizational growth across TIA cohorts.'
   },
@@ -305,7 +305,7 @@ const TIA_TEAM = [
     tier: 'instructor',
     specialty: 'User Interface & Product Experience',
     initials: 'YA',
-    theme: 'blue',
+    theme: 'royal-navy',
     photo: '',
     bio: 'Guides learners through user-centered interface craft, wireframing, and modern digital product workflows.'
   },
@@ -316,7 +316,7 @@ const TIA_TEAM = [
     tier: 'instructor',
     specialty: 'Video Editing & Motion Storytelling',
     initials: 'AM',
-    theme: 'orange',
+    theme: 'navy-gold',
     photo: '',
     bio: 'Mentors students in promotional video production, motion editing, and smartphone-based video storytelling.'
   },
@@ -349,7 +349,7 @@ const TIA_TEAM = [
     tier: 'instructor',
     specialty: 'Creative Direction & Layout Systems',
     initials: 'SL',
-    theme: 'blue',
+    theme: 'royal-navy',
     photo: '',
     bio: 'Helps beginners master typography, composition, and repeatable creative design systems.'
   },
@@ -360,7 +360,7 @@ const TIA_TEAM = [
     tier: 'instructor',
     specialty: 'Social Media Graphics & Mentorship',
     initials: 'RB',
-    theme: 'orange',
+    theme: 'navy-gold',
     photo: '',
     bio: 'Champions inclusive creative learning, mentoring women, students, and small business owners in visual branding.'
   },

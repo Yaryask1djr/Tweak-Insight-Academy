@@ -379,7 +379,7 @@
                 </li>
               </ul>
               <div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px;">
-                <button type="button" class="btn btn-orange btn-sm" data-open-enroll>Enroll Now</button>
+                <button type="button" class="btn btn-gold btn-sm" data-open-enroll>Enroll Now</button>
                 <a href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">
                   <i class="bi bi-whatsapp" aria-hidden="true"></i> WhatsApp
                 </a>
@@ -713,7 +713,7 @@
         </div>
         <div class="course-body">
           <div class="course-meta">
-            <span><i class="bi bi-bar-chart-fill" style="color: var(--orange);" aria-hidden="true"></i> ${escapeHtml(course.level)}</span>
+            <span><i class="bi bi-bar-chart-fill" style="color: var(--gold-text);" aria-hidden="true"></i> ${escapeHtml(course.level)}</span>
             <span class="device-tag">${escapeHtml(course.device)}</span>
           </div>
           <h3 class="course-title">${escapeHtml(course.title)}</h3>
@@ -1040,7 +1040,7 @@
           <article class="info-card">
             <span class="section-eyebrow">${escapeHtml(item.tag)}</span>
             <h3 style="margin-bottom: 10px;">${escapeHtml(item.title)}</h3>
-            <p style="font-weight: 700; color: var(--orange); margin-bottom: 10px;">${escapeHtml(item.metric)}</p>
+            <p style="font-weight: 700; color: var(--gold-text); margin-bottom: 10px;">${escapeHtml(item.metric)}</p>
             <p style="color: var(--text-muted); margin-bottom: 16px;">${escapeHtml(item.summary)}</p>
             <ul class="checklist">
               ${item.highlights.map((h) => `<li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>${escapeHtml(h)}</span></li>`).join('')}

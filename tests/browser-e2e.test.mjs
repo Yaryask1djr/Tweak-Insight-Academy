@@ -305,7 +305,7 @@ test('End-to-end layout, security, navigation, and modal verification across all
     })`);
     assert.equal(fileMode.cards, 8, 'file:// preview should render 8 initial course cards');
     assert.equal(fileMode.header, true, 'file:// preview should render header');
-    assert.equal(fileMode.bg, 'rgb(246, 249, 255)', 'file:// preview should load CSS canvas color');
+    assert.equal(fileMode.bg, 'rgb(249, 250, 252)', 'file:// preview should load CSS canvas color');
   } finally {
     await browser.close();
     server.close();
