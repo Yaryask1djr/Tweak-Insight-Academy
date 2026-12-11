@@ -1,0 +1,91 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+
+const ROOT = path.resolve(import.meta.dirname, '..');
+const HTML_FILES = [
+  'index.html',
+  'about.html',
+  'courses.html',
+  'team.html',
+  'impact.html',
+  'partnerships.html',
+  'contact.html',
+  '404.html'
+];
+
+test('All HTML pages exist and enforce security/accessibility baseline tags', () => {
+  for (const file of HTML_FILES) {
+    const fullPath = path.join(ROOT, file);
+    assert.ok(fs.existsSync(fullPath), `Missing ${file}`);
+    const html = fs.readFileSync(fullPath, 'utf8');
+
+    assert.match(html, /http-equiv="Content-Security-Policy"/, `${file} missing CSP meta`);
+    assert.match(html, /name="referrer"\s+content="strict-origin-when-cross-origin"/, `${file} missing Referrer-Policy`);
+    assert.match(html, /<script src="js\/theme-init\.js"><\/script>/, `${file} missing theme-init.js`);
+    assert.match(html, /href="#main-content" class="skip-link"/, `${file} missing skip link`);
+    assert.match(html, /<main id="main-content">/, `${file} missing #main-content landmark`);
+    assert.match(html, /bootstrap-icons@1\.11\.3\/font\/bootstrap-icons\.min\.css"\s+integrity="sha384-/, `${file} missing CDN SRI integrity`);
+
+    // Check every target="_blank" has noopener noreferrer
+    const blankMatches = [...html.matchAll(/<a\b[^>]*target="_blank"[^>]*>/g)];
+    for (const m of blankMatches) {
+      assert.match(m[0], /rel="[^"]*noopener[^"]*noreferrer[^"]*"/, `Unsafe target="_blank" in ${file}: ${m[0]}`);
+    }
+
+    // Check static images have explicit width and height
+    const imgMatches = [...html.matchAll(/<img\b[^>]*>/g)];
+    for (const m of imgMatches) {
+      assert.match(m[0], /\bwidth="\d+"/, `Missing width attribute on img in ${file}: ${m[0]}`);
+      assert.match(m[0], /\bheight="\d+"/, `Missing height attribute on img in ${file}: ${m[0]}`);
+    }
+  }
+});
+
+test('data.js invariants match Tweak Insights Academy requirements', () => {
+  const code = fs.readFileSync(path.join(ROOT, 'js/data.js'), 'utf8');
+  const ctx = {};
+  vm.createContext(ctx);
+  vm.runInContext(
+    `${code}\nthis.__EXPORT = { TIA_CONFIG, TIA_COURSES, TIA_TEAM, TIA_APPROACH, TIA_FAQS };`,
+    ctx
+  );
+
+  const { TIA_CONFIG, TIA_COURSES, TIA_TEAM, TIA_APPROACH, TIA_FAQS } = ctx.__EXPORT;
+  assert.equal(TIA_CONFIG.brandName, 'Tweak Insights Academy');
+  assert.equal(TIA_CONFIG.tagline, 'LEARN | CREATE | GROW');
+  assert.equal(TIA_CONFIG.founded, 2020);
+  assert.equal(TIA_CONFIG.learnersTrained, '15,000+');
+  assert.equal(TIA_CONFIG.location, 'Kano State, Nigeria');
+  assert.equal(TIA_CONFIG.email, 'abdulmuminaboki54@gmail.com');
+  assert.deepEqual(Array.from(TIA_CONFIG.phones), ['+234 912 152 4809', '+234 906 692 9110']);
+
+  assert.equal(TIA_CONFIG.socialLinks.length, 5);
+  for (const s of TIA_CONFIG.socialLinks) {
+    assert.equal(s.url, '', `Expected empty verified-pending URL for ${s.id}`);
+  }
+
+  assert.equal(TIA_COURSES.length, 12);
+  const ids = new Set(TIA_COURSES.map((c) => c.id));
+  assert.equal(ids.size, 12);
+
+  assert.equal(TIA_TEAM.length, 11);
+  assert.equal(TIA_TEAM.filter((m) => m.tier === 'leadership').length, 3);
+  assert.equal(TIA_TEAM.filter((m) => m.tier === 'instructor').length, 8);
+
+  assert.equal(TIA_APPROACH.length, 6);
+  assert.ok(TIA_FAQS.length >= 6);
+});
+
+test('Operational config files (robots.txt, vercel.json) are valid', () => {
+  assert.ok(fs.existsSync(path.join(ROOT, 'robots.txt')));
+  const vercel = JSON.parse(fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8'));
+  const headers = vercel.headers?.[0]?.headers || [];
+  const keys = new Set(headers.map((h) => h.key));
+  assert.ok(keys.has('X-Content-Type-Options'));
+  assert.ok(keys.has('X-Frame-Options'));
+  assert.ok(keys.has('Referrer-Policy'));
+});
+

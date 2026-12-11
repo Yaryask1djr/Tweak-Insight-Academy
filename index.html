@@ -5,29 +5,35 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tweak Insights Academy (TIA) | Learn | Create | Grow</title>
   <meta name="description" content="Tweak Insights Academy (TIA) is a Nigerian digital skills training and technology education organisation established in 2020 in Kano State, with over 15,000 learners trained." />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="theme-color" content="#020042" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';" />
+  <script src="js/theme-init.js"></script>
   <link rel="icon" type="image/webp" href="assets/images/tia-logo.webp" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" integrity="sha384-XGjxtQfXaH2tnPFa9x+ruJTuLE3Aa6LhHSWRr1XeTyhezb4abCG4ccI5AkVDxqC+" crossorigin="anonymous" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
   <div id="site-header"></div>
 
-  <main>
+  <main id="main-content">
     <!-- Hero Section -->
     <section class="grid-canvas hero-section">
       <div class="container">
         <!-- Live Course Search Bar -->
         <div class="hero-search-wrap">
           <div class="search-pill" role="search">
-            <i class="bi bi-search"></i>
+            <i class="bi bi-search" aria-hidden="true"></i>
             <input type="text" id="hero-course-search" placeholder="Search courses (e.g., Graphic Design, AI, Web)..." aria-label="Search courses" />
             <button type="button" class="search-clear-btn" id="hero-search-clear" aria-label="Clear search">
-              <i class="bi bi-x"></i>
+              <i class="bi bi-x" aria-hidden="true"></i>
             </button>
           </div>
+          <div class="search-feedback" id="hero-search-feedback" aria-live="polite"></div>
         </div>
 
         <div class="hero-grid">
@@ -86,7 +92,7 @@
 
               <div class="laptop-screen">
                 <!-- Tab 1: Smartphone Studio -->
-                <div class="showcase-panel active" id="panel-studio">
+                <div class="showcase-panel active" id="panel-studio" role="tabpanel" aria-labelledby="tab-studio">
                   <div class="screen-header-row">
                     <div>
                       <strong style="font-family: Montserrat, sans-serif; font-size: 0.95rem;">Smartphone Learning Studio</strong>
@@ -123,7 +129,7 @@
                 </div>
 
                 <!-- Tab 2: Course Tracks -->
-                <div class="showcase-panel" id="panel-tracks">
+                <div class="showcase-panel" id="panel-tracks" role="tabpanel" aria-labelledby="tab-tracks" hidden>
                   <div class="screen-header-row">
                     <div>
                       <strong style="font-family: Montserrat, sans-serif; font-size: 0.95rem;">9 Core Digital Training Areas</strong>
@@ -155,7 +161,7 @@
                 </div>
 
                 <!-- Tab 3: Mentorship -->
-                <div class="showcase-panel" id="panel-mentorship">
+                <div class="showcase-panel" id="panel-mentorship" role="tabpanel" aria-labelledby="tab-mentorship" hidden>
                   <div class="screen-header-row">
                     <div>
                       <strong style="font-family: Montserrat, sans-serif; font-size: 0.95rem;">Instructor Mentorship &amp; Review</strong>
@@ -182,14 +188,14 @@
             <div class="laptop-base"></div>
 
             <div class="showcase-tabs" role="tablist" aria-label="Academy Experience Preview">
-              <button type="button" class="showcase-tab-btn active" role="tab">
-                <i class="bi bi-phone"></i> Smartphone Studio
+              <button type="button" class="showcase-tab-btn active" id="tab-studio" role="tab" aria-selected="true" aria-controls="panel-studio">
+                <i class="bi bi-phone" aria-hidden="true"></i> Smartphone Studio
               </button>
-              <button type="button" class="showcase-tab-btn" role="tab">
-                <i class="bi bi-grid-fill"></i> Course Tracks
+              <button type="button" class="showcase-tab-btn" id="tab-tracks" role="tab" aria-selected="false" aria-controls="panel-tracks">
+                <i class="bi bi-grid-fill" aria-hidden="true"></i> Course Tracks
               </button>
-              <button type="button" class="showcase-tab-btn" role="tab">
-                <i class="bi bi-chat-dots-fill"></i> Mentorship
+              <button type="button" class="showcase-tab-btn" id="tab-mentorship" role="tab" aria-selected="false" aria-controls="panel-mentorship">
+                <i class="bi bi-chat-dots-fill" aria-hidden="true"></i> Mentorship
               </button>
             </div>
           </div>
@@ -240,7 +246,8 @@
 
         <div id="home-courses-empty" style="display: none; text-align: center; padding: 36px; background: var(--surface); border-radius: 16px; border: 1px solid var(--border); margin-top: 16px;">
           <p style="font-weight: 600;">No courses matched your search.</p>
-          <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 6px;">Try searching for Graphic Design, Video Editing, Web Development, Data Science, AI, or UI/UX.</p>
+          <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 6px; margin-bottom: 14px;">Try searching for Graphic Design, Video Editing, Web Development, Data Science, AI, or UI/UX.</p>
+          <button type="button" class="btn btn-soft btn-sm" data-reset-filters>Reset Filters</button>
         </div>
 
         <div class="courses-more-wrap">
@@ -288,7 +295,7 @@
             </div>
 
             <div class="poster-frame">
-              <img src="assets/images/tia-board-poster.webp" alt="Tweak Insights Academy ADUSTECH 1,000 Students Empowerment & Team Poster" loading="lazy" />
+              <img src="assets/images/tia-board-poster.webp" alt="Tweak Insights Academy ADUSTECH 1,000 Students Empowerment & Team Poster" width="361" height="510" loading="lazy" decoding="async" />
               <div class="poster-caption">
                 <strong>ADUSTECH Faculties Pro Forum:</strong> Empowering 1,000 students with graphic design skills alongside the 11-member TIA leadership &amp; specialist team.
               </div>
