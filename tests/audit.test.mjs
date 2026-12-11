@@ -24,6 +24,12 @@ test('All HTML pages exist and enforce security/accessibility baseline tags', ()
 
     assert.match(html, /http-equiv="Content-Security-Policy"/, `${file} missing CSP meta`);
     assert.match(html, /name="referrer"\s+content="strict-origin-when-cross-origin"/, `${file} missing Referrer-Policy`);
+    assert.match(html, /property="og:title"/, `${file} missing og:title`);
+    assert.match(html, /property="og:image"\s+content="assets\/images\/tia-og-banner\.png"/, `${file} missing og:image`);
+    if (file !== '404.html') {
+      assert.match(html, /property="og:description"/, `${file} missing og:description`);
+      assert.match(html, /name="twitter:card"\s+content="summary_large_image"/, `${file} missing twitter:card`);
+    }
     assert.match(html, /<script src="js\/theme-init\.js"><\/script>/, `${file} missing theme-init.js`);
     assert.match(html, /href="#main-content" class="skip-link"/, `${file} missing skip link`);
     assert.match(html, /<main id="main-content">/, `${file} missing #main-content landmark`);
@@ -95,8 +101,9 @@ test('Google Apps Script backend defines all 3 sheets, formula guard, locking, a
   assert.match(gs, /welcomeEmailSent/);
 });
 
-test('Operational config files (robots.txt, vercel.json) are valid', () => {
+test('Operational config files (robots.txt, vercel.json) and OG banner exist', () => {
   assert.ok(fs.existsSync(path.join(ROOT, 'robots.txt')));
+  assert.ok(fs.existsSync(path.join(ROOT, 'assets/images/tia-og-banner.png')));
   const vercel = JSON.parse(fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8'));
   const headers = vercel.headers?.[0]?.headers || [];
   const keys = new Set(headers.map((h) => h.key));
