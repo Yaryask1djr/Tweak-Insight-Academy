@@ -158,6 +158,7 @@ test('End-to-end layout, security, navigation, and modal verification across all
     const pages = ['index.html', 'about.html', 'courses.html', 'team.html', 'impact.html', 'partnerships.html', 'contact.html'];
     const viewports = [
       { name: 'desktop-1440', width: 1440, height: 900, mobile: false },
+      { name: 'desktop-1240', width: 1240, height: 800, mobile: false },
       { name: 'laptop-1150', width: 1150, height: 800, mobile: false },
       { name: 'tablet-768', width: 768, height: 1024, mobile: false },
       { name: 'mobile-375', width: 375, height: 812, mobile: true }
@@ -219,6 +220,7 @@ test('End-to-end layout, security, navigation, and modal verification across all
     await browser.gotoAndReady(`${baseUrl}/index.html`);
 
     const indexChecks = await browser.evalJs(`(async () => {
+      const estText = document.querySelector('.site-header .brand-est')?.textContent?.trim();
       const initialCards = document.querySelectorAll('#home-courses-grid .course-card').length;
       const search = document.getElementById('hero-course-search');
       search.value = 'Cyber';
@@ -268,6 +270,7 @@ test('End-to-end layout, security, navigation, and modal verification across all
       const lightRestored = !document.documentElement.hasAttribute('data-theme');
 
       return {
+        estText,
         initialCards,
         cyberCards,
         feedbackVisible,
@@ -284,6 +287,7 @@ test('End-to-end layout, security, navigation, and modal verification across all
       };
     })()`);
 
+    assert.equal(indexChecks.estText, 'Est. 2020');
     assert.equal(indexChecks.initialCards, 8);
     assert.equal(indexChecks.cyberCards, 1);
     assert.equal(indexChecks.feedbackVisible, true);

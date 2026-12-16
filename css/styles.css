@@ -409,6 +409,20 @@ button, input, select, textarea {
   white-space: nowrap;
 }
 
+.brand-est {
+  font-size: 0.62em;
+  font-weight: 700;
+  color: var(--gold-text);
+  vertical-align: sub;
+  line-height: 0;
+  margin-left: 3px;
+  letter-spacing: 0.02em;
+}
+
+.site-footer .brand-est {
+  color: var(--yellow);
+}
+
 [data-theme="dark"] .brand-name {
   color: #ffffff;
 }
@@ -2222,9 +2236,12 @@ button, input, select, textarea {
     height: 36px;
   }
   .brand-name {
-    font-size: 0.83rem;
+    font-size: 0.78rem;
     overflow: hidden;
     text-overflow: ellipsis;
+  }
+  .brand-est {
+    font-size: 0.65em;
   }
   .brand-tagline {
     font-size: 0.58rem;

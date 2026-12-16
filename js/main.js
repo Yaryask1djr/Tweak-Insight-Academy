@@ -226,7 +226,7 @@
           <a href="index.html" class="brand-lockup" aria-label="Tweak Insights Academy Home">
             <img src="assets/images/tia-logo-96.webp" alt="Tweak Insights Academy Logo" class="brand-logo-img" width="96" height="96" decoding="async" />
             <div class="brand-text">
-              <span class="brand-name">${escapeHtml(TIA_CONFIG.brandName)}</span>
+              <span class="brand-name">${escapeHtml(TIA_CONFIG.brandName)} <sub class="brand-est">Est. ${escapeHtml(TIA_CONFIG.founded)}</sub></span>
               <span class="brand-tagline">${escapeHtml(TIA_CONFIG.tagline)}</span>
             </div>
           </a>
@@ -256,7 +256,7 @@
           <a href="index.html" class="brand-lockup">
             <img src="assets/images/tia-logo-96.webp" alt="TIA Logo" class="brand-logo-img" width="96" height="96" decoding="async" />
             <div class="brand-text">
-              <span class="brand-name">${escapeHtml(TIA_CONFIG.brandName)}</span>
+              <span class="brand-name">${escapeHtml(TIA_CONFIG.brandName)} <sub class="brand-est">Est. ${escapeHtml(TIA_CONFIG.founded)}</sub></span>
               <span class="brand-tagline">${escapeHtml(TIA_CONFIG.tagline)}</span>
             </div>
           </a>
@@ -385,7 +385,7 @@
               <div class="brand-lockup" style="margin-bottom: 14px;">
                 <img src="assets/images/tia-logo-96.webp" alt="TIA Logo" class="brand-logo-img" width="96" height="96" decoding="async" />
                 <div class="brand-text">
-                  <span class="brand-name" style="color: #ffffff;">${escapeHtml(TIA_CONFIG.brandName)}</span>
+                  <span class="brand-name" style="color: #ffffff;">${escapeHtml(TIA_CONFIG.brandName)} <sub class="brand-est">Est. ${escapeHtml(TIA_CONFIG.founded)}</sub></span>
                   <span class="brand-tagline">${escapeHtml(TIA_CONFIG.tagline)}</span>
                 </div>
               </div>
