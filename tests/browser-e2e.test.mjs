@@ -207,10 +207,15 @@ test('End-to-end layout, security, navigation, and modal verification across all
           scrollWidth: document.documentElement.scrollWidth,
           innerWidth: window.innerWidth,
           wrappedNav: Array.from(document.querySelectorAll('.nav-links a')).filter(a => a.getClientRects().length > 1).length,
+          brandTruncated: (() => {
+            const b = document.querySelector('.site-header .brand-name');
+            return b ? b.scrollWidth > b.clientWidth + 1 : false;
+          })(),
           emptyImgs: Array.from(document.querySelectorAll('img')).filter(i => !i.getAttribute('src')).length
         }))()`);
         assert.equal(res.docOverflow, false, `${p} overflowed horizontally at ${vp.name} (${res.scrollWidth} > ${res.innerWidth})`);
         assert.equal(res.wrappedNav, 0, `${p} had wrapped desktop nav links at ${vp.name}`);
+        assert.equal(res.brandTruncated, false, `${p} truncated brand Est. 2020 text at ${vp.name}`);
         assert.equal(res.emptyImgs, 0, `${p} had empty img src at ${vp.name}`);
       }
     }

@@ -2222,26 +2222,27 @@ button, input, select, textarea {
 
 @media (max-width: 600px) {
   .container {
-    padding: 0 14px;
+    padding: 0 12px;
   }
   .nav-inner {
-    gap: 8px;
+    gap: 6px;
   }
   .brand-lockup {
     flex-shrink: 1;
-    gap: 8px;
+    gap: 7px;
   }
   .brand-logo-img {
-    width: 36px;
-    height: 36px;
+    width: 34px;
+    height: 34px;
   }
   .brand-name {
-    font-size: 0.78rem;
+    font-size: 0.71rem;
     overflow: hidden;
     text-overflow: ellipsis;
   }
   .brand-est {
-    font-size: 0.65em;
+    font-size: 0.62em;
+    margin-left: 2px;
   }
   .brand-tagline {
     font-size: 0.58rem;
