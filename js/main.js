@@ -972,7 +972,7 @@
   function createTeamCardHtml(member) {
     const safePhoto = member.photo ? escapeHtml(member.photo) : '';
     const avatarContent = safePhoto
-      ? `<img src="${safePhoto}" alt="${escapeHtml(member.name)}" loading="lazy" decoding="async" />`
+      ? `<img src="${safePhoto}" alt="${escapeHtml(member.name)}" width="256" height="256" loading="lazy" decoding="async" />`
       : `<span>${escapeHtml(member.initials)}</span>`;
 
     return `

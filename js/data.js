@@ -279,7 +279,7 @@ const TIA_TEAM = [
     specialty: 'Digital Education, Graphic Design & Youth Empowerment',
     initials: 'AA',
     theme: 'navy',
-    photo: '',
+    photo: 'assets/images/team/abdulmumin-aboki.webp',
     bio: 'Digital skills educator, entrepreneur, graphic designer, and technology enthusiast leading TIA since 2020 to make practical digital education accessible across Nigeria and beyond.'
   },
   {
@@ -290,7 +290,7 @@ const TIA_TEAM = [
     specialty: 'Academy Strategy & Training Operations',
     initials: 'SI',
     theme: 'royal-navy',
-    photo: '',
+    photo: 'assets/images/team/sunusi-i.webp',
     bio: 'Co-founder supporting curriculum quality, student outreach, and organizational growth across TIA cohorts.'
   },
   {
@@ -301,7 +301,7 @@ const TIA_TEAM = [
     specialty: 'Community Engagement & Programme Delivery',
     initials: 'MF',
     theme: 'gold',
-    photo: '',
+    photo: 'assets/images/team/musbah-i-famous.webp',
     bio: 'Co-founder driving learner engagement, mentorship coordination, and campus-wide digital training initiatives.'
   },
   {
@@ -312,7 +312,7 @@ const TIA_TEAM = [
     specialty: 'User Interface & Product Experience',
     initials: 'YA',
     theme: 'royal-navy',
-    photo: '',
+    photo: 'assets/images/team/yusuf-abubakar.webp',
     bio: 'Guides learners through user-centered interface craft, wireframing, and modern digital product workflows.'
   },
   {
@@ -323,7 +323,7 @@ const TIA_TEAM = [
     specialty: 'Video Editing & Motion Storytelling',
     initials: 'AM',
     theme: 'navy-gold',
-    photo: '',
+    photo: 'assets/images/team/aliyu-morenzy.webp',
     bio: 'Mentors students in promotional video production, motion editing, and smartphone-based video storytelling.'
   },
   {
@@ -334,7 +334,7 @@ const TIA_TEAM = [
     specialty: 'Visual Identity & Advertising Design',
     initials: 'RI',
     theme: 'navy',
-    photo: '',
+    photo: 'assets/images/team/ritasteph-isoh.webp',
     bio: 'Equips learners with strong visual hierarchy, social media campaign design, and brand identity fundamentals.'
   },
   {
@@ -345,7 +345,7 @@ const TIA_TEAM = [
     specialty: 'Brand Graphics & Practical Design',
     initials: 'SM',
     theme: 'gold',
-    photo: '',
+    photo: 'assets/images/team/sahal-al-amin.webp',
     bio: 'Focuses on hands-on design projects that turn creative ideas into client-ready visual materials.'
   },
   {
@@ -356,7 +356,7 @@ const TIA_TEAM = [
     specialty: 'Creative Direction & Layout Systems',
     initials: 'SL',
     theme: 'royal-navy',
-    photo: '',
+    photo: 'assets/images/team/selassie.webp',
     bio: 'Helps beginners master typography, composition, and repeatable creative design systems.'
   },
   {
@@ -367,7 +367,7 @@ const TIA_TEAM = [
     specialty: 'Social Media Graphics & Mentorship',
     initials: 'RB',
     theme: 'navy-gold',
-    photo: '',
+    photo: 'assets/images/team/rukayat-balogun.webp',
     bio: 'Champions inclusive creative learning, mentoring women, students, and small business owners in visual branding.'
   },
   {
@@ -378,7 +378,7 @@ const TIA_TEAM = [
     specialty: 'Digital Communication & Design Craft',
     initials: 'OE',
     theme: 'navy',
-    photo: '',
+    photo: 'assets/images/team/okafor-esther.webp',
     bio: 'Supports practical tutorials and beginner critiques so new learners gain confidence quickly.'
   },
   {
@@ -389,7 +389,7 @@ const TIA_TEAM = [
     specialty: 'Brand Design & Visual Storytelling',
     initials: 'SE',
     theme: 'gold',
-    photo: '',
+    photo: 'assets/images/team/samuel-eze.webp',
     bio: 'Delivers practical graphic design training centered on creativity, real-world briefs, and portfolio building.'
   }
 ];

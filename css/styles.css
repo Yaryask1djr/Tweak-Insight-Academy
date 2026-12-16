@@ -1485,8 +1485,8 @@ button, input, select, textarea {
 }
 
 .team-avatar {
-  width: 88px;
-  height: 88px;
+  width: 104px;
+  height: 104px;
   border-radius: 50%;
   overflow: hidden;
   display: inline-flex;
@@ -1510,6 +1510,25 @@ button, input, select, textarea {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 20%;
+}
+
+.founder-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.founder-avatar {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 20%;
+  border: 3px solid var(--gold-rich);
+  box-shadow: var(--shadow-sm);
+  flex-shrink: 0;
 }
 
 .team-name {

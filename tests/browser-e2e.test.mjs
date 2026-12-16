@@ -333,10 +333,19 @@ test('End-to-end layout, security, navigation, and modal verification across all
     const fallbackCount = await browser.evalJs(`document.querySelectorAll('#all-courses-grid .course-card').length`);
     assert.equal(fallbackCount, 12, 'Invalid ?cat query should gracefully fall back to All (12 courses)');
 
-    // Team count verification
+    // Team count & portrait loading verification
     await browser.gotoAndReady(`${baseUrl}/team.html`);
-    const teamCount = await browser.evalJs(`document.querySelectorAll('.team-card').length`);
-    assert.equal(teamCount, 11);
+    const teamResult = await browser.evalJs(`(async () => {
+      const cards = document.querySelectorAll('.team-card').length;
+      const imgs = Array.from(document.querySelectorAll('.team-avatar img'));
+      imgs.forEach((im) => { im.loading = 'eager'; im.scrollIntoView(); });
+      await Promise.all(imgs.map((im) => im.complete ? Promise.resolve() : new Promise((res) => { im.onload = res; im.onerror = res; })));
+      const loaded = imgs.filter((im) => im.complete && im.naturalWidth > 0).length;
+      return { cards, imgCount: imgs.length, loaded };
+    })()`);
+    assert.equal(teamResult.cards, 11);
+    assert.equal(teamResult.imgCount, 11);
+    assert.equal(teamResult.loaded, 11, 'All 11 team portraits must load with naturalWidth > 0');
 
     // Mobile drawer open + Escape accessibility verification
     await browser.cdp('Emulation.setDeviceMetricsOverride', { width: 375, height: 812, deviceScaleFactor: 1, mobile: true });
