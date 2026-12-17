@@ -295,11 +295,11 @@ const TIA_TEAM = [
   },
   {
     id: 'musbah-i-famous',
-    name: 'Musbah I. (Famous)',
+    name: 'Musbahu Abdullahi Iliyasu',
     role: 'Co-Founder, TIA',
     tier: 'leadership',
     specialty: 'Community Engagement & Programme Delivery',
-    initials: 'MF',
+    initials: 'MA',
     theme: 'gold',
     photo: 'assets/images/team/musbah-i-famous.webp',
     bio: 'Co-founder driving learner engagement, mentorship coordination, and campus-wide digital training initiatives.'

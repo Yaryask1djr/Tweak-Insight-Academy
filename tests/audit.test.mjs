@@ -82,6 +82,7 @@ test('data.js invariants match Tweak Insights Academy requirements', () => {
   assert.equal(TIA_TEAM.length, 11);
   assert.equal(TIA_TEAM.filter((m) => m.tier === 'leadership').length, 3);
   assert.equal(TIA_TEAM.filter((m) => m.tier === 'instructor').length, 8);
+  assert.ok(TIA_TEAM.some((m) => m.name === 'Musbahu Abdullahi Iliyasu'));
   for (const member of TIA_TEAM) {
     assert.ok(member.photo && member.photo.startsWith('assets/images/team/'), `Missing photo path for ${member.id}`);
     assert.ok(fs.existsSync(path.join(ROOT, member.photo)), `Missing portrait file ${member.photo}`);
