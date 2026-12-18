@@ -161,7 +161,9 @@ test('End-to-end layout, security, navigation, and modal verification across all
       { name: 'desktop-1240', width: 1240, height: 800, mobile: false },
       { name: 'laptop-1150', width: 1150, height: 800, mobile: false },
       { name: 'tablet-768', width: 768, height: 1024, mobile: false },
-      { name: 'mobile-375', width: 375, height: 812, mobile: true }
+      { name: 'mobile-430', width: 430, height: 932, mobile: true },
+      { name: 'mobile-375', width: 375, height: 812, mobile: true },
+      { name: 'mobile-320', width: 320, height: 568, mobile: true }
     ];
 
     for (const p of pages) {
@@ -211,11 +213,18 @@ test('End-to-end layout, security, navigation, and modal verification across all
             const b = document.querySelector('.site-header .brand-name');
             return b ? b.scrollWidth > b.clientWidth + 1 : false;
           })(),
+          sub16Inputs: Array.from(document.querySelectorAll('.search-pill input, .form-control')).filter((el) => {
+            const r = el.getBoundingClientRect();
+            return r.width > 0 && parseFloat(getComputedStyle(el).fontSize) < 16;
+          }).length,
           emptyImgs: Array.from(document.querySelectorAll('img')).filter(i => !i.getAttribute('src')).length
         }))()`);
         assert.equal(res.docOverflow, false, `${p} overflowed horizontally at ${vp.name} (${res.scrollWidth} > ${res.innerWidth})`);
         assert.equal(res.wrappedNav, 0, `${p} had wrapped desktop nav links at ${vp.name}`);
         assert.equal(res.brandTruncated, false, `${p} truncated brand Est. 2020 text at ${vp.name}`);
+        if (vp.mobile) {
+          assert.equal(res.sub16Inputs, 0, `${p} has inputs < 16px at ${vp.name} (triggers iOS auto-zoom)`);
+        }
         assert.equal(res.emptyImgs, 0, `${p} had empty img src at ${vp.name}`);
       }
     }

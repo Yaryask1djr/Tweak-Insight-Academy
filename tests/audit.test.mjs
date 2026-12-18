@@ -22,6 +22,7 @@ test('All HTML pages exist and enforce security/accessibility baseline tags', ()
     assert.ok(fs.existsSync(fullPath), `Missing ${file}`);
     const html = fs.readFileSync(fullPath, 'utf8');
 
+    assert.match(html, /name="viewport"\s+content="width=device-width, initial-scale=1\.0, viewport-fit=cover"/, `${file} missing responsive viewport-fit=cover tag`);
     assert.match(html, /http-equiv="Content-Security-Policy"/, `${file} missing CSP meta`);
     assert.match(html, /name="referrer"\s+content="strict-origin-when-cross-origin"/, `${file} missing Referrer-Policy`);
     assert.match(html, /property="og:title"/, `${file} missing og:title`);

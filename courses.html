@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Our Courses | Tweak Insights Academy (TIA)</title>
   <meta name="description" content="Browse all 9+ core digital skills and technology courses at Tweak Insights Academy — Graphic Design, Video Editing, Web Development, Data Science, AI, UI/UX, and Smartphone Content Creation." />
   <meta property="og:type" content="website" />
@@ -39,16 +39,16 @@
           Explore structured, hands-on training across design, software, data, AI, and digital entrepreneurship—designed for both smartphone and computer learners.
         </p>
 
-        <div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 26px;">
-          <div class="search-pill" style="max-width: 420px; margin: 0;">
-            <i class="bi bi-search"></i>
-            <input type="text" id="courses-page-search" placeholder="Search by skill, topic, or keyword..." aria-label="Search all courses" />
+        <div class="courses-toolbar">
+          <div class="search-pill" style="margin: 0;">
+            <i class="bi bi-search" aria-hidden="true"></i>
+            <input type="text" id="courses-page-search" placeholder="Search skill, topic, or keyword..." aria-label="Search all courses" />
             <button type="button" class="search-clear-btn" id="courses-page-clear" aria-label="Clear search">
-              <i class="bi bi-x"></i>
+              <i class="bi bi-x" aria-hidden="true"></i>
             </button>
           </div>
 
-          <select id="courses-device-filter" class="form-control" style="width: auto; min-width: 210px; border-radius: 999px;" aria-label="Filter by learning device">
+          <select id="courses-device-filter" class="form-control courses-device-select" aria-label="Filter by learning device">
             <option value="All">All Devices (Smartphone &amp; PC)</option>
             <option value="Smartphone">Smartphone Friendly</option>
             <option value="PC">PC / Laptop Required</option>

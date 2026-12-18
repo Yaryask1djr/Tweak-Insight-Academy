@@ -362,6 +362,8 @@ button, input, select, textarea {
   top: 0;
   z-index: 900;
   height: var(--nav-height);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
   background: var(--glass-bg);
   backdrop-filter: blur(18px) saturate(150%);
   -webkit-backdrop-filter: blur(18px) saturate(150%);
@@ -651,12 +653,32 @@ button, input, select, textarea {
 
 .search-pill input {
   flex: 1;
+  min-width: 0;
   border: none;
   outline: none;
   background: transparent;
   color: var(--text);
   font-size: 0.95rem;
   padding: 6px 0;
+}
+
+.courses-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-top: 24px;
+}
+
+.courses-toolbar .search-pill {
+  flex: 1 1 280px;
+  max-width: 440px;
+}
+
+.courses-device-select {
+  width: auto;
+  min-width: 220px;
+  border-radius: 999px;
 }
 
 .search-clear-btn {
@@ -1588,7 +1610,7 @@ button, input, select, textarea {
 }
 
 .testimonial-card {
-  flex: 0 0 340px;
+  flex: 0 0 min(340px, calc(100vw - 44px));
   scroll-snap-align: start;
   background: var(--surface);
   border: 1px solid var(--border);
@@ -2220,9 +2242,16 @@ button, input, select, textarea {
   }
 }
 
+@media (max-width: 768px) {
+  .search-pill input,
+  .form-control {
+    font-size: 16px;
+  }
+}
+
 @media (max-width: 600px) {
   .container {
-    padding: 0 12px;
+    padding: 0 14px;
   }
   .nav-inner {
     gap: 6px;
@@ -2236,7 +2265,7 @@ button, input, select, textarea {
     height: 34px;
   }
   .brand-name {
-    font-size: 0.71rem;
+    font-size: 0.72rem;
     overflow: hidden;
     text-overflow: ellipsis;
   }
@@ -2261,6 +2290,36 @@ button, input, select, textarea {
     height: 38px;
     padding: 0 8px;
   }
+  .hero-section {
+    padding: 20px 0 52px;
+  }
+  .hero-search-wrap {
+    margin-bottom: 24px;
+  }
+  .hero-cta-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .hero-cta-row .btn {
+    width: 100%;
+  }
+  .section-pad {
+    padding: 52px 0;
+  }
+  .page-banner {
+    padding: 38px 0 30px;
+  }
+  .courses-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .courses-toolbar .search-pill,
+  .courses-device-select {
+    flex: none;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
   .courses-grid,
   .team-grid-4,
   .footer-grid,
@@ -2271,10 +2330,26 @@ button, input, select, textarea {
   .nav-actions .btn-start-desktop {
     display: none;
   }
+  .modal-backdrop {
+    padding: 10px;
+  }
+  .modal-dialog {
+    padding: 20px 18px;
+    border-radius: 18px;
+    max-height: calc(100dvh - 20px);
+  }
+  .modal-header {
+    top: -20px;
+  }
+  .site-footer {
+    padding-bottom: calc(82px + env(safe-area-inset-bottom));
+  }
   .floating-whatsapp span {
     display: none;
   }
   .floating-whatsapp {
+    right: 14px;
+    bottom: max(14px, env(safe-area-inset-bottom));
     width: 52px;
     height: 52px;
     padding: 0;
@@ -2284,4 +2359,47 @@ button, input, select, textarea {
   .spotlight-inner {
     padding: 22px;
   }
+}
+
+@media (max-width: 359px) {
+  .container {
+    padding: 0 10px;
+  }
+  .nav-inner {
+    gap: 4px;
+  }
+  .brand-lockup {
+    gap: 5px;
+  }
+  .brand-logo-img {
+    width: 30px;
+    height: 30px;
+  }
+  .brand-name {
+    font-size: 0.63rem;
+  }
+  .brand-est {
+    font-size: 0.6em;
+    margin-left: 1px;
+  }
+  .brand-tagline {
+    font-size: 0.53rem;
+    letter-spacing: 0.04em;
+  }
+  .nav-actions {
+    gap: 4px;
+  }
+  .icon-circle-btn {
+    width: 32px;
+    height: 32px;
+    font-size: 0.88rem;
+  }
+  .hamburger-btn {
+    width: 34px;
+    height: 34px;
+    padding: 0 6px;
+  }
+  .hamburger-btn span:nth-child(1) { width: 18px; }
+  .hamburger-btn span:nth-child(2) { width: 12px; }
+  .hamburger-btn span:nth-child(3) { width: 16px; }
 }
