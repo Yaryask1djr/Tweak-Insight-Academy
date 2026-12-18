@@ -284,7 +284,7 @@ const TIA_TEAM = [
   },
   {
     id: 'sunusi-i',
-    name: 'Sunusi I.',
+    name: 'Sunusi Ibrahim Aboki',
     role: 'Co-Founder, TIA',
     tier: 'leadership',
     specialty: 'Academy Strategy & Training Operations',
